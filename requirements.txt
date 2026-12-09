@@ -1,3 +1,4 @@
+# versions figées à l'atelier 6 (pip freeze)
 pandas
 scikit-learn
 numpy
