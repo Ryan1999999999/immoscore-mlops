@@ -34,3 +34,4 @@ print(f"RMSE train : {m_train['RMSE']:,.0f} $")
 print(f"RMSE test  : {m_test['RMSE']:,.0f} $")
 print(f"MAE  test  : {m_test['MAE']:,.0f} $")
 print(f"R²   test  : {m_test['R2']:.3f}")
+# test
