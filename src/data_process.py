@@ -28,3 +28,4 @@ print(f"Seuil {params['corr_threshold']} : {len(cols) - 1} variables + cible")
 
 os.makedirs("data/processed", exist_ok=True)
 df_out.to_csv("data/processed/dataset.csv", index=False)
+# test

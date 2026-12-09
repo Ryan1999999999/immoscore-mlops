@@ -1,0 +1,39 @@
+stages:
+  process:
+    cmd: python src/data_process.py
+    deps:
+      - src/data_process.py
+      - data/raw/data.csv
+    params:
+      - process.corr_threshold
+    outs:
+      - data/processed/dataset.csv
+  split:
+    cmd: python src/split.py
+    deps:
+      - src/split.py
+      - data/processed/dataset.csv
+    params:
+      - split.test_size
+      - split.n_bins
+      - split.seed
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/processed/train.csv
+    outs:
+      - models/model.pkl
+  evaluate:
+    cmd: python src/eval.py
+    deps:
+      - src/eval.py
+      - models/model.pkl
+      - data/processed/train.csv
+      - data/processed/test.csv
+    metrics:
+      - reports/metrics.json:
+          cache: false
